@@ -1,0 +1,135 @@
+THE LAST SQUARE -- YOUR EDITING MAP
+
+1. ADD A HOUSE OR OBSTACLE: settings.py / MAP_OBJECTS
+
+Copy a house entry, give it a name and choose its top-left x/y position:
+
+{"kind": "house", "name": "Bakery", "x": 1800, "y": 800, "size": 100, "hp": 180},
+
+That creates a destructible 100-by-100 square. Its health bar appears when
+damaged. Bullets stop at it; units route around it. Destroyed houses become
+walkable ruins. Keep streets open and player/unit starting positions outside
+the buildings. The current world is 2200 by 1800 pixels.
+
+For a permanent square obstacle:
+{"kind": "wall", "name": "", "x": 1800, "y": 1000, "size": 50},
+
+Keep a comma after every dictionary except where Python allows the last entry.
+You can change WORLD_WIDTH, WORLD_HEIGHT, PLAYER_START and REGULAR_STARTS in
+the same file. Adjust the console and turret positions if moving the town.
+
+2. ENEMY TYPES: settings.py / ENEMY_TYPES
+
+Each named type defines:
+hp            Health when spawned, before time-pressure scaling.
+speed         Pixels per second.
+damage        Damage per attack.
+attack_every  Seconds between attacks.
+size          Radius used to draw/collide the triangle.
+points        Score for destroying it; allied kills also count.
+color         RGB tuple.
+range         OPTIONAL: including this makes a ranged triangle.
+
+The initial types are grunt, runner, brute and archer. For a new type, copy
+one dictionary under a new key and include that key in a stage's mix.
+
+3. SCORE-BASED ATTACKS: settings.py / SPAWN_STAGES
+
+Example:
+{"score": 750, "name": "CROSSFIRE", "min_enemies": 18, "cap": 36,
+ "every": 2.2, "batch": 3, "mix": {"grunt": 4, "runner": 3, "archer": 3}},
+
+At score 750, that becomes the active stage until a later threshold is reached.
+min_enemies: the master spawner tops up to this count on the next update.
+cap: maximum active enemy population for that stage.
+every: how often additional reinforcements arrive.
+batch: number of extra enemies in those reinforcements.
+mix: relative chances, so 4/3/3 means roughly 40% / 30% / 30%.
+
+Keep score thresholds in ascending order, starting at zero. Use positive mix
+weights and a cap at least as large as min_enemies. HARD_ENEMY_CAP prevents
+the screen from filling indefinitely. After PRESSURE_START seconds, time also
+raises enemy strength and the population floor: score alone cannot freeze
+the difficulty by avoiding kills forever.
+
+4. THE FOUR ELITES AND ORDINARY SQUARES: settings.py
+
+ELITE_NAMES / ELITE_COLORS: customize the four companions.
+FOLLOW_OFFSETS: their four positions relative to the player.
+ELITE_*: their health, speed, damage, range and shot interval.
+REGULAR_*: the ordinary squares' much weaker combat values.
+
+Clicking an elite toggles its follow flag and stores its current hold position.
+It still automatically shoots in either mode. This behavior is in siege.py:
+World.toggle_ally() and World.update_defender().
+
+Ordinary squares slowly approach or back away from nearby threats within a
+small neighborhood. Their speed is lower than a grunt's. They say panic text
+when threatened. Removing a nearby final threat makes a threatened survivor
+thank you; each survivor awards a rescue bonus at most once in a run.
+
+5. TOWN BATTERY: settings.py / DEFENSE_*
+
+DEFENSE_AMMO is the total shared ammunition, not ammunition per turret.
+DEFENSE_FIRE_INTERVAL determines how quickly it spends rounds when targets
+are available. DEFENSE_NODES lists the square emplacements. E toggles them
+only within DEFENSE_INTERACT_RANGE of DEFENSE_CONSOLE. Walls/houses block fire.
+There is no normal-run refill. It is a temporary breathing-space resource.
+
+6. WRITE THE CONVERSATIONS: story.py
+
+A line is a pair: (speaker, text). Example:
+("East", "They have reached the school."),
+("You", "Then we go back for it."),
+
+Use the four elite names from settings.py, or "You" for the player.
+If you rename companions, rename their speakers in this file too.
+Dead elites cannot speak new queued lines. Important loss messages take
+priority over ordinary queued conversations.
+
+INTRO: conversation as the siege begins.
+SCORE_DIALOGUE: lists of lines unlocked by score thresholds.
+EVENT_DIALOGUE: battery activation/empty, house loss, rescue, collapse, etc.
+ALLY_FALLEN: use {name} to insert the companion who died.
+REGULAR_PANIC / REGULAR_THANKS: short speech bubbles above ordinary squares.
+DEATH_LINES / HONOR_LINES: the slow ending text. {name} is the player's name;
+{seconds} is the survival time. These are original placeholder lines to replace.
+
+7. THE INEVITABLE FALL AND RESPECT SCENE: settings.py
+
+TOWN_COLLAPSE_AT = 360 starts spreading fires six minutes into the run.
+COLLAPSE_HOUSE_INTERVAL / COLLAPSE_HOUSE_DAMAGE control that final destruction.
+FINAL_ATTRITION_DAMAGE affects the final stand once every house has gone.
+HONOR_SCORE = 6500 unlocks the triangles' respect scene when the player dies.
+The two ending scripts are in story.py; the shapes/animation are drawn by
+App.draw_ending() in main.py. No Halo or Flatland story text/assets are copied.
+
+8. SCORING AND SHEETS
+
+ENEMY_TYPES[*]["points"] is awarded for kills by the player, elites or battery.
+SURVIVAL_POINTS_PER_SECOND adds score for staying alive.
+HOUSE_BONUS_INTERVAL / HOUSE_BONUS_EACH reward remaining houses periodically.
+RESCUE_BONUS rewards saving a threatened ordinary square.
+MIN_SUBMIT_SCORE is checked in the client before a network submission.
+Match it with MIN_SCORE in google_apps_script/Code.gs.
+GOOGLE_SCRIPT_URL is the deployed Apps Script URL ending /exec.
+Full setup is in GOOGLE_SHEETS_SETUP.txt.
+
+9. MUSIC AND TESTING
+
+Add audio files to assets and change MUSIC in settings.py. Export MIDI
+compositions as OGG for the browser; direct MIDI synthesis is not included.
+Set DEV_TOOLS=True for F7/F8/F9 testing, and back to False before publishing.
+Developer mode never submits scores online.
+
+READ THE CODE IN THIS ORDER
+
+settings.py -> story.py -> main.py -> siege.py -> scores.py
+
+main.py: App.event handles inputs; App.update advances the current screen;
+App.draw renders it. The outer async main() gives the browser control each frame.
+siege.py: Building/Body/Enemy/Projectile are your objects. World owns them and
+updates their movement, combat and spawn rules. Navigation handles obstacles.
+scores.py: keeps local records and handles the optional Google Sheets bridge.
+
+After any edit, run it locally, then rebuild the browser files before pushing.

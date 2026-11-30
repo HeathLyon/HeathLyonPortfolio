@@ -1,0 +1,100 @@
+THE LAST SQUARE -- FREE SHARED SCORES WITH GOOGLE SHEETS
+
+This replaces the earlier Render/Python score server. It stores qualifying
+rounds in your own Sheet. No Google Sheet has been created or connected yet.
+
+1. CREATE THE SHEET AND SCRIPT
+
+Create a blank Google Sheet and give it a title such as Last Square Scores.
+In the Sheet, choose Extensions > Apps Script.
+Replace the starter script with the contents of google_apps_script/Code.gs.
+Save the project.
+
+At the top, MIN_SCORE defaults to 500. Match MIN_SUBMIT_SCORE in settings.py.
+The script will create a dedicated tab named LastSquareScores. Your other
+tabs are not cleared or changed.
+
+2. INITIALIZE IT ONCE
+
+Select setup in the Apps Script function selector and click Run.
+Authorize your own script when Google prompts you to review its access.
+This records the spreadsheet ID and creates/validates the eight headers:
+Round ID | Name | Score | Seconds | Kills | Ending | Date | Build
+
+The script must be opened from your Sheet for this first setup. After setup,
+web requests use the saved spreadsheet ID and do not require an active editor.
+
+3. DEPLOY
+
+Choose Deploy > New deployment.
+Choose the Web app type.
+Execute as: Me.
+Who has access: Anyone (anonymous visitors must be able to reach it).
+Deploy, authorize if prompted, and copy the Web app URL ending in /exec.
+An ordinary spreadsheet sharing URL or an editor /dev URL will not work here.
+
+Open that /exec URL in a logged-out/private browser window. It should return:
+{"ok":true,"scores":[],"minimum":500}
+If it asks visitors to sign in, revisit the web app's access setting.
+Your Sheet itself can stay private; the script runs with your permission.
+
+4. CONNECT THE GAME
+
+In game/settings.py, set:
+GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+
+Replace the whole example URL with the one Google gave you.
+Leave DEV_TOOLS=False for an online submission test.
+Rebuild the game and publish the updated browser files, or restart local Pygbag.
+
+Play a qualifying round and die. Open the town record after the ending text.
+It should say SHARED RECORD and confirm that the score was saved.
+Check the Sheet for the new row. Try a second browser profile and submit
+another qualifying score to confirm the record is shared across players.
+
+5. HOW IT WORKS
+
+Below MIN_SUBMIT_SCORE: save locally, do not POST the score. The leaderboard
+may still be read once in a 60-second client cache interval.
+At/above the threshold: make one score POST and receive the current top ten.
+The script checks the threshold too, then appends that round to the Sheet.
+Every qualifying round is retained; the displayed top ten uses each name's
+highest score. Round IDs stop retries from creating duplicate rows.
+
+For a browser GET, the script returns a read-only JSONP response. For a browser
+POST, a hidden form receives an HTML reply and confirms via postMessage.
+This avoids relying on cross-origin JSON POST preflight support or a blind
+no-cors request. The game only claims a shared save after receiving confirmation.
+Desktop Python receives ordinary JSON from the same app.
+
+The Sheet's top-ten read cache lasts 60 seconds and is cleared on submission.
+If you manually edit scores in the Sheet, allow that cache to expire.
+
+6. RETRIES AND QUOTAS
+
+If Google cannot be reached, a qualifying submission is kept locally with its
+round ID. Press R on the record screen to retry. At most three pending rounds
+are retried per press, and at most 20 pending rounds are retained locally.
+Clear browser data/private-browsing closure can remove local/pending records.
+
+Google Apps Script has service and concurrency quotas. There is no promise of
+unlimited traffic or a fixed daily leaderboard submission allowance. Keeping
+the minimum score and avoiding continuous leaderboard polling reduces usage.
+See current official quotas:
+https://developers.google.com/apps-script/guides/services/quotas
+
+7. CHANGING THE SCRIPT LATER
+
+After editing Code.gs, use Deploy > Manage deployments > Edit (pencil),
+select a new version, and Deploy. Updating the existing deployment preserves
+its /exec URL. Saving the code in the editor alone does not update a versioned
+public deployment. If you change the threshold, change it in Python too.
+
+This is a deliberately simple public-score prototype. Names are not accounts
+and scores are supplied by the game client. No separate server, paid database,
+Google password or secret credential file is needed in the game.
+
+OFFICIAL REFERENCES
+https://developers.google.com/apps-script/guides/web
+https://developers.google.com/apps-script/guides/content
+https://developers.google.com/apps-script/reference/html/html-output

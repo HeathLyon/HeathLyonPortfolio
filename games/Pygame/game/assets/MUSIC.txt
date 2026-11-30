@@ -1,0 +1,9 @@
+Optional music files go in this folder:
+siege.ogg
+death.ogg
+honor.ogg
+
+The game works without them. Compose/import MIDI in a music editor, then export
+the audio as OGG for the browser version. Change paths and volume in settings.py.
+MIDI is a list of performance instructions; it needs instruments/synthesis to
+become audio. This prototype does not include a browser MIDI synthesizer.
