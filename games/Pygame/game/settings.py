@@ -90,7 +90,7 @@ RESCUE_BONUS = 35
 HONOR_SCORE = 6500            # Death at/above this score triggers the respect scene.
 
 # GOOGLE SHEETS: paste the DEPLOYED APPS SCRIPT /exec URL, not the sheet URL.
-GOOGLE_SCRIPT_URL = ""
+GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxT7dFLv1P2V3J0BWPMKyR63zS3OHPr6NHbOP0N3xpB86qMXC4DqiYg-TteKb1LvMvI3g/exec"
 MIN_SUBMIT_SCORE = 500        # Check here BEFORE making a submission request.
 LEADERBOARD_CACHE_SECONDS = 60
 
