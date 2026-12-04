@@ -7,7 +7,7 @@ export function value(v,ctx){
  if(isRecord(v)&&Object.keys(v).length===1&&typeof v.ref==='string'){
   const [scope,key,prop,...rest]=v.ref.split('.');if(rest.length||!safeKey(key)||prop&&!safeKey(prop))return null;
   if(scope==='state'&&!prop)return ctx.game.vars[key]??null;
-  if(scope==='event'&&!prop&&['text','dt'].includes(key))return ctx.event[key]??null;
+  if(scope==='event'&&!prop&&['text','dt','gesture','strength'].includes(key))return ctx.event[key]??null;
   if(scope==='sprite'&&prop&&['x','y','vx','vy','w','h'].includes(prop))return ctx.game.sprites.get(key)?.[prop]??null;
  }
  return typeof v==='number'||typeof v==='string'||typeof v==='boolean'||v===null?v:null;

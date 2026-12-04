@@ -109,3 +109,7 @@ Allowed raster URL patterns: `data:image/png;base64,...`, JPEG, WebP, GIF. No SV
 ## V0.6 limits
 
 The native game components are migrated to a common cartridge factory and manifests, not rewritten using scene primitives. Native behavior is configurable but specialized; new scene games use the command runner. Generic scenes have shared state, not per-player variables or private prompt assignment; the native quip and quiz components handle their own private data. Generic controller actions are tap/text, not analog/hold; native farm has hold controls. Scene visuals are updated at roughly 10 Hz. No sound commands, complex physics, drawing editor, dynamic code, public cartridge hosting, or arbitrary executable game upload yet. PeerJS signaling and WebRTC are inherited; connection reliability and actual QR scans still need live-device verification. No dedicated TURN relay is included.
+
+## V0.7 motion controls
+
+See [MOTION-SDK.md](MOTION-SDK.md) for Motion Lab, motion control type, gesture names and event references. Import `examples/motion-target.bpge.json` to test a motion-driven cartridge.

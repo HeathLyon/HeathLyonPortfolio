@@ -13,3 +13,7 @@ Read [SDK.md](SDK.md) for the cartridge format and commands. Import `examples/ta
 
 ## Tests
 Run `npm test` (Node.js 18+). 20 unit tests cover the original game engine, native cartridges and the SDK runtime. A local Chromium inline harness tested importing and playing Target Rush from start through its collision ending and importing/starting the farm cartridge; normal HTTP navigation was blocked in the build environment. No live WebRTC or camera QR test was possible, and browser storage was simulated in the harness. The engine is a prototype, not a security-audited public execution platform.
+
+## V0.7 — Motion Lab
+
+Open Motion Lab from the library or `motion-lab.html`. Host a sensor room and scan its QR, or test locally / simulate on desktop. See MOTION-SDK.md for requirements and example cartridge. Existing games and cartridges are unchanged.
