@@ -1,0 +1,31 @@
+{
+  "format": "bpge-cartridge",
+  "version": 2,
+  "assets": {
+    "alien": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAYAAAAMJL+VAAAAXUlEQVR4nGNgoDFgxCVR+er4f1IMahezxGoWE6kuIhUMfQtQwm1n93+Swh0XcC9lhJs7DIKI2GBxy1iIwt81I54oC0ZQEJFtATLnzVZUy0S8GXEWJcTqG/pxQHMAAPPUGZw9h9anAAAAAElFTkSuQmCC"
+  },
+  "id": "defend-farm",
+  "title": "Defend the Farm",
+  "description": "Protect the herd from alien raiders.",
+  "component": "farm",
+  "color": "red",
+  "symbol": "!",
+  "rules": {
+    "waves": 5,
+    "cows": 6,
+    "lives": 2,
+    "difficulty": 2,
+    "killPoints": 100
+  },
+  "opening": {
+    "title": "Defend the Farm",
+    "text": "Use left, right and fire to protect the cows."
+  },
+  "ending": {
+    "title": "Mission report",
+    "text": "Check your team score and surviving cows."
+  },
+  "skins": {
+    "enemy": "alien"
+  }
+}

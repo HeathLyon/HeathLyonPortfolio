@@ -1,0 +1,120 @@
+{
+  "format": "bpge-cartridge",
+  "version": 2,
+  "id": "target-rush",
+  "title": "Target Rush",
+  "description": "Move a target across the screen and score by reaching the goal.",
+  "component": "scenes",
+  "color": "orange",
+  "symbol": "T",
+  "minPlayers": 1,
+  "maxPlayers": 12,
+  "assets": {},
+  "opening": {
+    "title": "Target Rush",
+    "text": "Move the target into the goal before time runs out."
+  },
+  "ending": {
+    "title": "Mission complete",
+    "text": "Compare scores on the scoreboard."
+  },
+  "start": "intro",
+  "state": {
+    "hits": 0
+  },
+  "sprites": {
+    "target": {
+      "w": 64,
+      "h": 64,
+      "color": "#f5ca72"
+    },
+    "goal": {
+      "w": 84,
+      "h": 84,
+      "color": "#8df7a2"
+    }
+  },
+  "scenes": {
+    "intro": {
+      "title": "Ready?",
+      "text": "Everyone works together to reach the green goal. Each press gives you 10 points.",
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "play"
+        }
+      ]
+    },
+    "play": {
+      "title": "Reach the goal",
+      "text": "Tap RIGHT on your phone to move the target.",
+      "seconds": 30,
+      "show": [
+        "hits"
+      ],
+      "onEnter": [
+        {
+          "cmd": "spawn",
+          "id": "target",
+          "sprite": "target",
+          "x": 100,
+          "y": 270
+        },
+        {
+          "cmd": "spawn",
+          "id": "goal",
+          "sprite": "goal",
+          "x": 850,
+          "y": 270
+        }
+      ],
+      "controls": [
+        {
+          "id": "right",
+          "label": "MOVE RIGHT +10",
+          "once": false,
+          "actions": [
+            {
+              "cmd": "move",
+              "id": "target",
+              "dx": 50
+            },
+            {
+              "cmd": "score",
+              "points": 10
+            },
+            {
+              "cmd": "add",
+              "key": "hits",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "collisions": [
+        {
+          "a": "target",
+          "b": "goal",
+          "actions": [
+            {
+              "cmd": "end",
+              "text": "Target reached!"
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "end",
+          "text": "Time expired"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "end",
+          "text": "Host ended the round"
+        }
+      ]
+    }
+  }
+}

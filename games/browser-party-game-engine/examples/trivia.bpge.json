@@ -1,0 +1,40 @@
+{
+  "format": "bpge-cartridge",
+  "version": 1,
+  "id": "space-quiz",
+  "title": "Space Quiz",
+  "description": "A custom science quiz.",
+  "type": "trivia",
+  "color": "blue",
+  "symbol": "?",
+  "rules": {
+    "seconds": 20,
+    "count": 2,
+    "basePoints": 500,
+    "speedBonus": 500
+  },
+  "questions": [
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Neptune"
+      ],
+      "correct": 1,
+      "detail": "Iron oxide gives Mars its reddish color."
+    },
+    {
+      "question": "Which force keeps planets in orbit?",
+      "options": [
+        "Magnetism",
+        "Friction",
+        "Gravity",
+        "Buoyancy"
+      ],
+      "correct": 2,
+      "detail": "Gravity provides the centripetal acceleration."
+    }
+  ]
+}

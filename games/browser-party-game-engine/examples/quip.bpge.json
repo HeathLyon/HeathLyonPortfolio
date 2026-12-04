@@ -1,0 +1,25 @@
+{
+  "format": "bpge-cartridge",
+  "version": 1,
+  "id": "family-quip",
+  "title": "Family Quips",
+  "description": "Custom comedy prompts.",
+  "type": "quip",
+  "color": "purple",
+  "symbol": "Q",
+  "rules": {
+    "rounds": 2,
+    "writeSeconds": 60,
+    "voteSeconds": 20,
+    "votePoints": 500,
+    "winBonus": 500
+  },
+  "prompts": [
+    "The worst thing to bring to a picnic.",
+    "A strange new family tradition.",
+    "An excuse for missing game night.",
+    "A rejected name for a pet.",
+    "The least helpful invention.",
+    "A suspicious item in the fridge."
+  ]
+}
