@@ -15,6 +15,9 @@ export class Room {
  tick(){if(this.game?.tick){if(this.game.tick(this.players))this.changed();}else if(this.game?.shouldReveal?.())this.reveal();}
  input(id,axis,fire){if(!this.players.get(id)?.online)return false;return this.game?.input?.(id,axis,fire)??false;}
  sdkAction(id,action,seq,text,motion=null){if(!this.game?.action?.(id,action,seq,text,motion))return false;this.changed();return true;}
+ mafiaAction(id,action,sequence,value){if(!this.players.get(id)?.online||!this.game?.phase?.startsWith('mafia-')||!this.game.action(id,action,sequence,value,this.players))return false;if(action==='betray')return true;this.tick();this.changed();return true;}
+ mafiaAdvance(){if(this.game?.phase?.startsWith('mafia-')&&this.game.advance(this.players))this.changed();}
+ mafiaSimulate(){if(this.game?.phase?.startsWith('mafia-')&&[...this.players.values()].every(p=>p.demo)&&this.game.simulate(this.players))this.changed();}
  sdkAdvance(){if(this.game?.advance?.())this.changed();}
  reset(){this.game=null;for(const [id,p] of this.players){if(!p.online)this.players.delete(id);else p.score=0;}this.changed();}
  view(id=null){return {code:this.code,gameId:this.gameId,gameKind:GAMES.get(this.gameId)?.manifest.kind??(this.gameId==='defend-farm'?'farm':'trivia'),gameTitle:GAMES.get(this.gameId)?.manifest.title??'Game',players:[...this.players.values()].map(p=>({id:p.id===id?'self':undefined,name:p.name,online:p.online,score:p.score,demo:p.demo})).sort((a,b)=>b.score-a.score),game:this.game?.view(id)??{phase:'lobby'},self:id===null?null:{name:this.players.get(id)?.name,score:this.players.get(id)?.score}};}

@@ -1,0 +1,5 @@
+{
+  "format":"bpge-cartridge","version":2,"id":"mafia","title":"Mafia: Final Letter","description":"Find the hidden traitor before the crew falls. Ejected players leave one final letter.","component":"mafia","color":"red","symbol":"M","assets":{},
+  "opening":{"title":"MAFIA // FINAL LETTER","text":"One of you is a traitor. Keep your role secret. Discuss, vote, and survive the blackout."},"ending":{"title":"Case closed","text":"The truth is out."},
+  "rules":{"discussionSeconds":60,"voteSeconds":25,"letterSeconds":30,"betraySeconds":20,"letterLimit":240,"winPoints":1000}
+}

@@ -117,3 +117,11 @@ See [MOTION-SDK.md](MOTION-SDK.md) for Motion Lab, motion control type, gesture 
 ## V0.8 — Motion rally and reusable tournament / host audio
 
 See [BLADE-RALLY.md](BLADE-RALLY.md) for the `duel` component rules, tournament behavior, local audio uploads and integration notes. `sdk/tournament.js` and `sdk/audio.js` are trusted runtime modules for future native components; they are not new generic scene commands.
+
+## Mafia component
+
+Set `component` to `mafia` in a V2 cartridge. See [MAFIA.md](MAFIA.md) for rules, private view contract and actions.
+
+## V0.10 — text-answer games
+
+`if` supports `textEq` in addition to the original operators. Compares two nonempty normalized strings, ignoring case, accents, spaces and punctuation. Add explicit aliases for alternate titles. `score` accepts optional boolean `defer`; when true the award remains private until the current scene exits (including `end`). No new native component is required. See [MOVIE-SHOWDOWN.md](MOVIE-SHOWDOWN.md) and `cartridges/movie-showdown.bpge.json` for a complete example.

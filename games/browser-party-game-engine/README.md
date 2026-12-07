@@ -21,3 +21,11 @@ Run `npm test` (Node.js 18+). 20 unit tests cover the original game engine, nati
 ## V0.7 — Motion Lab
 
 Open Motion Lab from the library or `motion-lab.html`. Host a sensor room and scan its QR, or test locally / simulate on desktop. See MOTION-SDK.md for requirements and example cartridge. Existing games and cartridges are unchanged.
+
+## V0.9 — Mafia: Final Letter
+
+Added a 4–12 player social deduction component with private roles, ballots, final letters and betrayal. See [MAFIA.md](MAFIA.md).
+
+## V0.10 Movie Showdown
+
+Movie Showdown (disk 008) is now playable: 10 timed movie plots with typed titles, reveal scenes and deferred scores. See MOVIE-SHOWDOWN.md. This is a generic scene cartridge and is editable in the SDK workshop.

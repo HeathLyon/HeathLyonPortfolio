@@ -10,6 +10,7 @@ export const DISKS=[
  {id:'defend-farm',title:'Defend the Farm',description:'Work together to defend your livestock from waves of alien invaders.',players:'1–8 players',genre:'ARCADE / CO-OP',color:'red',symbol:'!',number:'005'},
  {id:'gone-fishing',title:'Gone Fishing',description:'Cast your line, land rare fish and compete for the biggest catch.',players:'Planned: 2–12 players',genre:'ARCADE / FISHING',color:'teal',symbol:'F',number:'006'},
  {id:'greeting-cards',title:'Greeting Card Chaos',description:'Draw strange illustrations, match captions and vote for the best card.',players:'Planned: 3–12 players',genre:'DRAWING / VOTING',color:'pink',symbol:'+',number:'007'},
- {id:'movie-showdown',title:'Movie Showdown',description:'Identify films from clues and vote for your favorites in a movie bracket.',players:'Planned: 2–12 players',genre:'MOVIES / TRIVIA',color:'yellow',symbol:'M',number:'008'},
- {id:'blade-rally',title:'Blade Rally',description:'Sword volleyball: return the ball over the net in a motion-controlled tournament.',players:'2–12 players',genre:'ARCADE / MOTION',color:'orange',symbol:'B',number:'009'}
+ {id:'movie-showdown',title:'Movie Showdown',description:'Identify films from plot descriptions. Type the title before time runs out.',players:'1–12 players',genre:'MOVIES / TRIVIA',color:'yellow',symbol:'M',number:'008'},
+ {id:'blade-rally',title:'Blade Rally',description:'Sword volleyball: return the ball over the net in a motion-controlled tournament.',players:'2–12 players',genre:'ARCADE / MOTION',color:'orange',symbol:'B',number:'009'},
+ {id:'mafia',title:'Mafia: Final Letter',description:'One hidden traitor. Secret ballots, betrayals, and a final letter from every ejected player.',players:'4–12 players',genre:'SOCIAL DEDUCTION / VOTING',color:'red',symbol:'M',number:'010'}
 ];

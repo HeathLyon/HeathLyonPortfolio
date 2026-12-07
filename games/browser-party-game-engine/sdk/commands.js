@@ -13,12 +13,13 @@ export function value(v,ctx){
  return typeof v==='number'||typeof v==='string'||typeof v==='boolean'||v===null?v:null;
 }
 export const number=(n,min=-1000000,max=1000000)=>typeof n==='number'&&Number.isFinite(n)?Math.min(max,Math.max(min,n)):0;
-export function testCondition(c,ctx){const a=value(c.left,ctx),b=value(c.right,ctx);switch(c.op){case 'eq':return a===b;case 'ne':return a!==b;case 'gt':return typeof a==='number'&&typeof b==='number'&&a>b;case 'gte':return typeof a==='number'&&typeof b==='number'&&a>=b;case 'lt':return typeof a==='number'&&typeof b==='number'&&a<b;case 'lte':return typeof a==='number'&&typeof b==='number'&&a<=b;default:return false;}}
+export const normalizeAnswer=s=>typeof s==='string'?s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''):'';
+export function testCondition(c,ctx){const a=value(c.left,ctx),b=value(c.right,ctx);switch(c.op){case 'eq':return a===b;case 'textEq':return typeof a==='string'&&typeof b==='string'&&normalizeAnswer(a)!==''&&normalizeAnswer(a)===normalizeAnswer(b);case 'ne':return a!==b;case 'gt':return typeof a==='number'&&typeof b==='number'&&a>b;case 'gte':return typeof a==='number'&&typeof b==='number'&&a>=b;case 'lt':return typeof a==='number'&&typeof b==='number'&&a<b;case 'lte':return typeof a==='number'&&typeof b==='number'&&a<=b;default:return false;}}
 export const handlers=new Map([
  ['set',(a,c)=>{c.game.vars[a.key]=value(a.value,c);}],
  ['add',(a,c)=>{c.game.vars[a.key]=number(number(c.game.vars[a.key])+number(value(a.value,c)));}],
  ['random',(a,c)=>{const low=Math.ceil(number(value(a.min,c))),high=Math.floor(number(value(a.max,c)));c.game.vars[a.key]=low+Math.floor(c.game.random()*Math.max(1,high-low+1));}],
- ['score',(a,c)=>{const p=c.players.get(c.event.playerId);if(p?.online)p.score=number(p.score+number(value(a.points,c),-10000,10000),0,100000000);}],
+ ['score',(a,c)=>{const p=c.players.get(c.event.playerId);if(p?.online){const n=number(value(a.points,c),-10000,10000);if(a.defer)c.game.pendingScores.set(p.id,number((c.game.pendingScores.get(p.id)??0)+n));else p.score=number(p.score+n,0,100000000);}}],
  ['goto',(a,c)=>{c.transition=a.scene;}],
  ['end',(a,c)=>{c.transition='@end';c.game.result=String(value(a.text??'Game complete',c)??'').slice(0,240);}],
  ['message',(a,c)=>{c.game.message=String(value(a.text,c)??'').slice(0,240);}],

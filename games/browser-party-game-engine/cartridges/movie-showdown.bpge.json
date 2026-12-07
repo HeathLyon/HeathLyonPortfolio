@@ -1,0 +1,1128 @@
+{
+  "format": "bpge-cartridge",
+  "version": 2,
+  "id": "movie-showdown",
+  "title": "Movie Showdown",
+  "description": "Read the plot, type the exact movie title and compete for the highest score. Ten original clues, no multiple choice.",
+  "component": "scenes",
+  "color": "yellow",
+  "symbol": "M",
+  "minPlayers": 1,
+  "maxPlayers": 12,
+  "assets": {},
+  "opening": {
+    "title": "MOVIE SHOWDOWN // REEL 01",
+    "text": "Ten plots. 25 seconds each. Type the title on your phone. One guess per movie. Correct answers earn 1,000 points, revealed when the timer ends."
+  },
+  "ending": {
+    "title": "END CREDITS",
+    "text": "The player with the highest score wins. Maximum score: 10,000."
+  },
+  "start": "intro",
+  "state": {
+    "Submitted": 0
+  },
+  "sprites": {},
+  "scenes": {
+    "intro": {
+      "title": "THE MOVIE PLOT CHALLENGE",
+      "text": "No multiple choice. Type a movie title, not a description or year. Capitalization and punctuation do not matter. One guess per film.",
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q1"
+        }
+      ]
+    },
+    "q1": {
+      "title": "REEL 01 / 10 — NAME THAT MOVIE",
+      "text": "A wealthy entrepreneur invites scientists to tour his island attraction, where extinct animals have been brought back to life. A systems failure turns their visit into a fight for survival.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Jurassic Park",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a1"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a1"
+        }
+      ]
+    },
+    "a1": {
+      "title": "REVEAL 01 — JURASSIC PARK",
+      "text": "Jurassic Park (1993). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "q2"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q2"
+        }
+      ]
+    },
+    "q2": {
+      "title": "REEL 02 / 10 — NAME THAT MOVIE",
+      "text": "An anxious father crosses the ocean with a forgetful traveling companion to find his missing son, who is trapped inside a dentist’s aquarium.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Finding Nemo",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a2"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a2"
+        }
+      ]
+    },
+    "a2": {
+      "title": "REVEAL 02 — FINDING NEMO",
+      "text": "Finding Nemo (2003). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "q3"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q3"
+        }
+      ]
+    },
+    "q3": {
+      "title": "REEL 03 / 10 — NAME THAT MOVIE",
+      "text": "A family hides its unusual abilities until the father accepts a mysterious job. The family must reunite to stop a former fan and his destructive invention.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "The Incredibles",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Incredibles",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a3"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a3"
+        }
+      ]
+    },
+    "a3": {
+      "title": "REVEAL 03 — THE INCREDIBLES",
+      "text": "The Incredibles (2004). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "q4"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q4"
+        }
+      ]
+    },
+    "q4": {
+      "title": "REEL 04 / 10 — NAME THAT MOVIE",
+      "text": "A teenager accidentally travels to the year 1955 in a modified sports car. He must arrange his parents’ romance before he can return to his own time.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Back to the Future",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Back to the Future 1",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a4"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a4"
+        }
+      ]
+    },
+    "a4": {
+      "title": "REVEAL 04 — BACK TO THE FUTURE",
+      "text": "Back to the Future (1985). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "q5"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q5"
+        }
+      ]
+    },
+    "q5": {
+      "title": "REEL 05 / 10 — NAME THAT MOVIE",
+      "text": "A young hobbit leaves his home with a dangerous heirloom. Eight companions join him on a journey to keep it away from a powerful enemy.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "The Lord of the Rings: The Fellowship of the Ring",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "The Fellowship of the Ring",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Fellowship of the Ring",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Lord of the Rings Fellowship of the Ring",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "LOTR Fellowship of the Ring",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a5"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a5"
+        }
+      ]
+    },
+    "a5": {
+      "title": "REVEAL 05 — THE LORD OF THE RINGS: THE FELLOWSHIP OF THE RING",
+      "text": "The Lord of the Rings: The Fellowship of the Ring (2001). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "q6"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q6"
+        }
+      ]
+    },
+    "q6": {
+      "title": "REEL 06 / 10 — NAME THAT MOVIE",
+      "text": "An astronaut is mistakenly left behind on another planet. He uses science, ingenuity and an improvised garden to survive while his crew plans a rescue.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "The Martian",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Martian",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a6"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a6"
+        }
+      ]
+    },
+    "a6": {
+      "title": "REVEAL 06 — THE MARTIAN",
+      "text": "The Martian (2015). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "q7"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q7"
+        }
+      ]
+    },
+    "q7": {
+      "title": "REEL 07 / 10 — NAME THAT MOVIE",
+      "text": "An ordinary insurance salesman begins noticing strange patterns in his seemingly perfect town. He discovers that his entire life has been staged for an audience.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "The Truman Show",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Truman Show",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a7"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a7"
+        }
+      ]
+    },
+    "a7": {
+      "title": "REVEAL 07 — THE TRUMAN SHOW",
+      "text": "The Truman Show (1998). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "q8"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q8"
+        }
+      ]
+    },
+    "q8": {
+      "title": "REEL 08 / 10 — NAME THAT MOVIE",
+      "text": "A young Viking befriends a creature his village considers an enemy. Their friendship challenges generations of conflict and changes his community.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "How to Train Your Dragon",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a8"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a8"
+        }
+      ]
+    },
+    "a8": {
+      "title": "REVEAL 08 — HOW TO TRAIN YOUR DRAGON",
+      "text": "How to Train Your Dragon (2010). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "q9"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q9"
+        }
+      ]
+    },
+    "q9": {
+      "title": "REEL 09 / 10 — NAME THAT MOVIE",
+      "text": "An explosion aboard a spacecraft forces three astronauts and a ground control team to abandon their planned lunar landing and improvise a way home.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Apollo 13",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Apollo Thirteen",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a9"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a9"
+        }
+      ]
+    },
+    "a9": {
+      "title": "REVEAL 09 — APOLLO 13",
+      "text": "Apollo 13 (1995). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "q10"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "q10"
+        }
+      ]
+    },
+    "q10": {
+      "title": "REEL 10 / 10 — NAME THAT MOVIE",
+      "text": "A grandfather reads a sick child a story about a young woman, her lost love, an expert swordsman and a giant on a quest filled with unlikely adventures.",
+      "seconds": 25,
+      "show": [
+        "Submitted"
+      ],
+      "onEnter": [
+        {
+          "cmd": "set",
+          "key": "Submitted",
+          "value": 0
+        }
+      ],
+      "controls": [
+        {
+          "id": "guess",
+          "type": "text",
+          "label": "Lock in movie title",
+          "once": true,
+          "actions": [
+            {
+              "cmd": "set",
+              "key": "matched",
+              "value": false
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "The Princess Bride",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "textEq",
+              "left": {
+                "ref": "event.text"
+              },
+              "right": "Princess Bride",
+              "then": [
+                {
+                  "cmd": "set",
+                  "key": "matched",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "cmd": "if",
+              "op": "eq",
+              "left": {
+                "ref": "state.matched"
+              },
+              "right": true,
+              "then": [
+                {
+                  "cmd": "score",
+                  "points": 1000,
+                  "defer": true
+                }
+              ]
+            },
+            {
+              "cmd": "add",
+              "key": "Submitted",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "onTimeout": [
+        {
+          "cmd": "goto",
+          "scene": "a10"
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "goto",
+          "scene": "a10"
+        }
+      ]
+    },
+    "a10": {
+      "title": "REVEAL 10 — THE PRINCESS BRIDE",
+      "text": "The Princess Bride (1987). Correct guesses earn 1,000 points.",
+      "seconds": 6,
+      "onTimeout": [
+        {
+          "cmd": "end",
+          "text": "Movie Showdown complete — check the final leaderboard."
+        }
+      ],
+      "onAdvance": [
+        {
+          "cmd": "end",
+          "text": "Movie Showdown complete — check the final leaderboard."
+        }
+      ]
+    }
+  }
+}
