@@ -1,3 +1,7 @@
+## V0.8 — Blade Rally
+
+Fourth playable disk: 1v1 virtual sword volleyball for 2–12 players, randomized brackets with automatic byes, motion/touch returns and optional host music / sound effects. Two-player local demo with an AI opponent. See [BLADE-RALLY.md](BLADE-RALLY.md).
+
 # Browser Party Game Engine V0.6 — Development SDK
 
 HeathFPV's browser multiplayer arcade. Three-disk carousel, QR room invitations, host-authoritative WebRTC, phone controllers, built-in Trivia Terminal, Quip Battle and Defend the Farm, legacy visual cartridge workshop, and a new version-2 developer cartridge SDK with scene commands, image assets, sprites and lifecycle events.

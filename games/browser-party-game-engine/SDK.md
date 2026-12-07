@@ -20,7 +20,7 @@ The SDK accepts existing version-1 trivia/farm/quip files. Load selected disk in
 | id | yes | unique lowercase ID, starts with a letter, up to 40 characters, letters/digits/hyphens |
 | title | yes | game name, up to 48 characters |
 | description | no | up to 240 characters; nonempty for native components |
-| component | yes | `trivia`, `quip`, `farm`, or `scenes` |
+| component | yes | `trivia`, `quip`, `farm`, `duel`, or `scenes` |
 | color | no | green, purple, orange, blue, red, teal, pink, yellow, gray |
 | symbol | no | up to 4 characters on floppy label |
 | assets | no | object mapping asset IDs to raster data URLs |
@@ -34,7 +34,7 @@ The SDK accepts existing version-1 trivia/farm/quip files. Load selected disk in
 | sprites | scenes | named sprite definitions |
 | scenes | scenes | scene definitions and event-action lists |
 
-`opening` and `ending` configure the common host lobby and results decoration. To create an interactive game intro or end sequence, use additional scenes and transition with `goto`/`end`. The built-in native components keep their proven special-purpose quiz, voting, and arcade interfaces and behavior; they do not execute arbitrary scene commands. In a scene cartridge every scene and control is declarative. All three native cartridge definitions are editable examples in `cartridges/`. Built-in games let the host override the existing lobby options; imported native cartridges lock the authored rules.
+`opening` and `ending` configure the common host lobby and results decoration. To create an interactive game intro or end sequence, use additional scenes and transition with `goto`/`end`. The built-in native components keep their proven special-purpose quiz, voting, and arcade interfaces and behavior; they do not execute arbitrary scene commands. In a scene cartridge every scene and control is declarative. All four native cartridge definitions are editable examples in `cartridges/`. Built-in games let the host override the existing lobby options; imported native cartridges lock the authored rules.
 
 ## Reusable components
 
@@ -99,7 +99,7 @@ Allowed raster URL patterns: `data:image/png;base64,...`, JPEG, WebP, GIF. No SV
 - `sdk/runtime.js`: scene lifecycle, action routing, time, velocity, collision, visibility and state snapshots.
 - `sdk/display.js`: shared stage and controller renderer. Use safe text rendering; do not insert raw HTML from game data. Add new controller UI primitives by extending both validation and renderer, plus host-side input checks.
 - `sdk/cartridge.js`: central validation and factory; built-in components are trusted JavaScript runtime modules. A future reusable genre component can be registered here and given its own safe configuration schema, renderer and controller adapter. No code is loaded from uploaded cartridges.
-- `cartridges/*.bpge.json`: source manifests for the three stock games. After changing them, run `node tools/sync-cartridges.mjs` to regenerate the static module consumed by GitHub Pages. For additional stock disks, add manifest to generator and metadata to `engine/registry.js`; uploaded scene games automatically register with no source changes.
+- `cartridges/*.bpge.json`: source manifests for the four stock games. After changing them, run `node tools/sync-cartridges.mjs` to regenerate the static module consumed by GitHub Pages. For additional stock disks, add manifest to generator and metadata to `engine/registry.js`; uploaded scene games automatically register with no source changes.
 - `npm test`: Node's built-in test runner. No install needed. A new command should have a positive behavior test, malformed input rejection, bounds, and stale action/network behavior where relevant.
 
 ## AI prompt starter
@@ -108,8 +108,12 @@ Allowed raster URL patterns: `data:image/png;base64,...`, JPEG, WebP, GIF. No SV
 
 ## V0.6 limits
 
-The native game components are migrated to a common cartridge factory and manifests, not rewritten using scene primitives. Native behavior is configurable but specialized; new scene games use the command runner. Generic scenes have shared state, not per-player variables or private prompt assignment; the native quip and quiz components handle their own private data. Generic controller actions are tap/text, not analog/hold; native farm has hold controls. Scene visuals are updated at roughly 10 Hz. No sound commands, complex physics, drawing editor, dynamic code, public cartridge hosting, or arbitrary executable game upload yet. PeerJS signaling and WebRTC are inherited; connection reliability and actual QR scans still need live-device verification. No dedicated TURN relay is included.
+The native game components are migrated to a common cartridge factory and manifests, not rewritten using scene primitives. Native behavior is configurable but specialized; new scene games use the command runner. Generic scenes have shared state, not per-player variables or private prompt assignment; the native quip and quiz components handle their own private data. Generic controller actions are tap/text, not analog/hold; native farm has hold controls. Scene visuals are updated at roughly 10 Hz. No generic scene sound commands (Blade Rally has a host audio module), complex physics, drawing editor, dynamic code, public cartridge hosting, or arbitrary executable game upload yet. PeerJS signaling and WebRTC are inherited; connection reliability and actual QR scans still need live-device verification. No dedicated TURN relay is included.
 
 ## V0.7 motion controls
 
 See [MOTION-SDK.md](MOTION-SDK.md) for Motion Lab, motion control type, gesture names and event references. Import `examples/motion-target.bpge.json` to test a motion-driven cartridge.
+
+## V0.8 — Motion rally and reusable tournament / host audio
+
+See [BLADE-RALLY.md](BLADE-RALLY.md) for the `duel` component rules, tournament behavior, local audio uploads and integration notes. `sdk/tournament.js` and `sdk/audio.js` are trusted runtime modules for future native components; they are not new generic scene commands.

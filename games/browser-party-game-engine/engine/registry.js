@@ -11,5 +11,5 @@ export const DISKS=[
  {id:'gone-fishing',title:'Gone Fishing',description:'Cast your line, land rare fish and compete for the biggest catch.',players:'Planned: 2–12 players',genre:'ARCADE / FISHING',color:'teal',symbol:'F',number:'006'},
  {id:'greeting-cards',title:'Greeting Card Chaos',description:'Draw strange illustrations, match captions and vote for the best card.',players:'Planned: 3–12 players',genre:'DRAWING / VOTING',color:'pink',symbol:'+',number:'007'},
  {id:'movie-showdown',title:'Movie Showdown',description:'Identify films from clues and vote for your favorites in a movie bracket.',players:'Planned: 2–12 players',genre:'MOVIES / TRIVIA',color:'yellow',symbol:'M',number:'008'},
- {id:'expansion',title:'Expansion Slot',description:'Reserved for the next Browser Party Game Engine title.',players:'Not yet defined',genre:'EMPTY DISK / R&D',color:'gray',symbol:'…',number:'009'}
+ {id:'blade-rally',title:'Blade Rally',description:'Sword volleyball: return the ball over the net in a motion-controlled tournament.',players:'2–12 players',genre:'ARCADE / MOTION',color:'orange',symbol:'B',number:'009'}
 ];

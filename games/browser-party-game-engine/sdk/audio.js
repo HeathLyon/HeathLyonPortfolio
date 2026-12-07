@@ -1,0 +1,10 @@
+// Local host-only audio; object URLs never leave the host or enter cartridges.
+export class HostAudio {
+ constructor(){this.files=new Map();this.music=null;this.effects=new Set();this.volume=.55;this.muted=false;this.enabled=true;this.lastEvent=0;this.ctx=null;}
+ select(key,file){if(!file||file.size>50*1024*1024||!(/^audio\//.test(file.type)||/\.(mp3|wav|ogg|m4a)$/i.test(file.name)))return false;if(this.files.has(key))URL.revokeObjectURL(this.files.get(key));this.files.set(key,URL.createObjectURL(file));return true;}
+ start(enabled=true){this.stop();this.enabled=enabled;this.lastEvent=0;try{this.ctx??=new AudioContext();this.ctx.resume().catch(()=>{});}catch{}if(this.files.has('music')){this.music=new Audio(this.files.get('music'));this.music.loop=true;this.sync();this.music.play().catch(()=>{});}}
+ sync(){if(this.music){this.music.volume=this.volume;this.music.muted=this.muted;}for(const a of this.effects){a.volume=this.volume;a.muted=this.muted;}}
+ event(e){if(!e||e.id===this.lastEvent)return;this.lastEvent=e.id;if(this.muted)return;const type=e.type==='hit'?'hit':['point','match-win','win'].includes(e.type)?'point':null;if(!type)return;if(this.files.has(type)){const a=new Audio(this.files.get(type));this.effects.add(a);a.volume=this.volume;const done=()=>this.effects.delete(a);a.onended=done;a.onerror=done;a.play().catch(done);return;}if(!this.enabled||!this.ctx)return;try{const o=this.ctx.createOscillator(),g=this.ctx.createGain(),t=this.ctx.currentTime;o.type='square';o.frequency.setValueAtTime(type==='hit'?520:340,t);o.frequency.exponentialRampToValueAtTime(type==='hit'?230:680,t+.13);g.gain.setValueAtTime(.045*this.volume,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(this.ctx.destination);o.start(t);o.stop(t+.19);}catch{}}
+ stop(){if(this.music){this.music.pause();this.music=null;}for(const a of this.effects)a.pause();this.effects.clear();}
+ clear(){this.stop();for(const url of this.files.values())URL.revokeObjectURL(url);this.files.clear();this.lastEvent=0;}
+}

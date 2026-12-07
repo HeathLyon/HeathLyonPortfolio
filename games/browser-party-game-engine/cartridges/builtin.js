@@ -341,5 +341,33 @@ export default [
     "skins": {
       "enemy": "alien"
     }
+  },
+  {
+    "format": "bpge-cartridge",
+    "version": 2,
+    "id": "blade-rally",
+    "title": "Blade Rally",
+    "description": "Return a glowing ball over the net with a virtual sword. Win the 1v1 tournament.",
+    "component": "duel",
+    "color": "orange",
+    "symbol": "B",
+    "opening": {
+      "title": "BLADE RALLY",
+      "text": "A virtual sword, a ball, and a net. Use small wrist flicks or the touch button; never swing toward anyone."
+    },
+    "ending": {
+      "title": "TOURNAMENT COMPLETE",
+      "text": "The champion claims the disk."
+    },
+    "rules": {
+      "pointsToWin": 3,
+      "flightSeconds": 1.8,
+      "hitWindow": 0.52,
+      "minFlight": 0.95,
+      "speedup": 0.09,
+      "winPoints": 1000,
+      "pointPoints": 100,
+      "soundEffects": true
+    }
   }
 ];

@@ -1,0 +1,6 @@
+// Reusable single-elimination tournament. First-round byes are spread across pairs.
+export class Tournament {
+ constructor(ids){if(new Set(ids).size!==ids.length||ids.length<2)throw Error('Tournament needs unique players');this.round=1;this.size=2**Math.ceil(Math.log2(ids.length));this.roundCount=Math.log2(this.size);this.queue=[];this.winners=[];this.history=[];this.champion=null;const byes=this.size-ids.length;let i=0;for(let j=0;j<this.size/2;j++){const a=ids[i++],b=j<byes?null:ids[i++];this.queue.push([a,b]);}this.current=null;}
+ advance(){if(this.current||this.champion!==null)return this.current;while(true){if(!this.queue.length){if(this.winners.length===1){this.champion=this.winners[0];return null;}this.round++;const w=this.winners.splice(0);for(let i=0;i<w.length;i+=2)this.queue.push([w[i],w[i+1]]);}const [a,b]=this.queue.shift();if(b===null){this.winners.push(a);this.history.push({round:this.round,a,b,winner:a,bye:true});continue;}return this.current=[a,b];}}
+ complete(winner,extra={}){if(!this.current?.includes(winner))return false;const [a,b]=this.current;this.history.push({round:this.round,a,b,winner,...extra});this.winners.push(winner);this.current=null;return true;}
+}
